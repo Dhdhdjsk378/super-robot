@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Video Studio</title>
+  <meta name="description" content="Generate animated videos from a prompt in 9:16 or 16:9 up to five minutes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Prompt → video generator</p>
+        <h1>Create videos from a prompt.</h1>
+        <p class="subhead">Choose 9:16 or 16:9, set any length up to five minutes, preview it live, and download the finished video.</p>
+        <div class="badges" aria-label="Features">
+          <span>Real browser export</span>
+          <span>Optional private API key</span>
+          <span>Up to 5 minutes</span>
+        </div>
+      </div>
+      <div class="hero__card">
+        <div class="orb orb--one"></div>
+        <div class="orb orb--two"></div>
+        <p>Animated prompt engine</p>
+        <strong>Canvas + MediaRecorder</strong>
+        <small>Exports MP4 when supported, otherwise WebM.</small>
+      </div>
+    </section>
+
+    <section class="studio" aria-label="Video generator studio">
+      <form class="panel controls" id="generatorForm">
+        <div class="field">
+          <label for="prompt">Video prompt</label>
+          <textarea id="prompt" maxlength="1200" required placeholder="Example: A cinematic video about a futuristic astronomy app that helps people find the Milky Way, with stars, neon maps, and a strong final download call to action."></textarea>
+          <div class="counter"><span id="promptCount">0</span>/1200</div>
+        </div>
+
+        <div class="field apiKeyField hidden" id="apiKeyField">
+          <label for="apiKey">Private API key</label>
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Terminal-generated VIDEO_API_KEY" />
+          <small>This appears only when you run the included Node backend with API protection turned on.</small>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label for="aspect">Aspect ratio</label>
+            <select id="aspect">
+              <option value="9:16">9:16 vertical</option>
+              <option value="16:9">16:9 landscape</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="duration">Length</label>
+            <div class="durationRow">
+              <input id="duration" type="range" min="5" max="300" value="30" step="1" />
+              <input id="durationNumber" type="number" min="5" max="300" value="30" step="1" aria-label="Video length in seconds" />
+            </div>
+            <small>Maximum: 300 seconds / 5 minutes.</small>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label for="style">Visual style</label>
+            <select id="style">
+              <option value="auto">Auto from prompt</option>
+              <option value="space">Space cinematic</option>
+              <option value="cyber">Cyber neon</option>
+              <option value="nature">Nature travel</option>
+              <option value="ocean">Ocean cinematic</option>
+              <option value="city">City commercial</option>
+              <option value="minimal">Clean minimal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fps">Frame rate</label>
+            <select id="fps">
+              <option value="24">24 FPS</option>
+              <option value="30" selected>30 FPS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <label class="toggle">
+            <input id="music" type="checkbox" checked />
+            <span>Generate soft background audio</span>
+          </label>
+          <label class="toggle">
+            <input id="captions" type="checkbox" checked />
+            <span>Add prompt-based captions</span>
+          </label>
+        </div>
+
+        <div class="buttonRow">
+          <button class="primary" type="submit" id="generateBtn">Generate video</button>
+          <button class="secondary" type="button" id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div class="statusBox" aria-live="polite">
+          <div class="statusTop">
+            <span id="statusText">Ready</span>
+            <span id="progressText">0%</span>
+          </div>
+          <progress id="progress" value="0" max="100"></progress>
+        </div>
+
+        <a class="download hidden" id="downloadLink" download="prompt-video.mp4">Download finished video</a>
+      </form>
+
+      <section class="panel previewPanel">
+        <div class="previewHeader">
+          <div>
+            <h2>Live preview</h2>
+            <p id="renderSize">720 × 1280</p>
+          </div>
+          <span class="pill" id="themePill">Auto</span>
+        </div>
+        <div class="canvasWrap" id="canvasWrap">
+          <canvas id="videoCanvas" width="720" height="1280"></canvas>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </section>
+
+    <section class="notes panel">
+      <h2>How it works</h2>
+      <p>This website creates a real downloadable video in your browser. It now tries to export MP4 first for iPhone, QuickTime, Instagram, TikTok, and YouTube compatibility. If your browser cannot record MP4, it falls back to WebM. Long videos record in real time, so a five-minute export records for five minutes.</p>
+      <p>The included Node backend lets you protect the generator with your own Terminal-generated API key. The key secures your own endpoint; photorealistic AI video still requires either your own hosted video model or a real provider API.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
